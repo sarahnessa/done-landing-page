@@ -1,34 +1,117 @@
-# React + TypeScript + Vite
+# DONE — Todo App Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The landing page for the **DONE Todo App**, built with React, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [https://sarahnessa.github.io/done-landing-page/](https://sarahnessa.github.io/done-landing-page/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Framework:** React + TypeScript
+- **Build Tool:** Vite (with React Compiler enabled)
+- **Unit Testing:** Vitest
+- **E2E Testing:** Playwright + BrowserStack
+- **Linting & Formatting:** Oxlint, Prettier, and Husky
+- **CI/CD:** GitHub Actions & GitHub Pages
 
-Note: This will impact Vite dev & build performances.
+---
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+done-landing-page/
+├── .github/workflows/   # CI/CD pipelines and deployment workflows
+├── .husky/              # Git hooks for pre-commit checks
+├── public/              # Static assets
+├── src/                 # Application source code and Vitest unit tests
+├── tests/               # Playwright end-to-end tests
+├── .env.example         # Example environment variables
+├── .oxlintrc.json       # Oxlint configuration
+├── browserstack.yml     # BrowserStack cross-browser testing config
+├── index.html           # Entry HTML file
+├── package.json         # Project dependencies and scripts
+├── playwright.config.ts # Playwright test configuration
+└── vite.config.ts       # Vite & Vitest configuration
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18+ recommended)
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/sarahnessa/done-landing-page.git
+   cd done-landing-page
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Set up environment variables:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+---
+
+## Scripts & Testing
+
+### Build & Preview
+
+- **Production build:** `npm run build`
+- **Preview production build:** `npm run preview`
+
+### Linting
+
+- **Run Oxlint:** `npx oxlint`
+
+### Unit Tests (Vitest)
+
+- **Run unit tests in watch mode:**
+  ```bash
+  npx vitest
+  ```
+- **Run unit tests once (CI mode):**
+  ```bash
+  npx vitest run
+  ```
+
+### End-to-End Tests (Playwright)
+
+- **Run E2E tests:**
+  ```bash
+  npx playwright test
+  ```
+
+---
+
+## Deployment
+
+This project is configured for deployment on **GitHub Pages** and is live at [https://sarahnessa.github.io/done-landing-page/](https://sarahnessa.github.io/done-landing-page/).
+
+---
+
+## Author
+
+**Sarah Nessa** — Front-End Developer
+
+- GitHub: [@sarahnessa](https://github.com)
+- Email: sarahnessaa@gmail.com

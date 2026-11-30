@@ -7,6 +7,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   base: '/done-landing-page/',
   plugins: [react(), tailwindcss(), babel({ presets: [reactCompilerPreset()] })],
+  server: {
+    allowedHosts: ['bs-local.com'],
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
