@@ -362,7 +362,7 @@ function Stats() {
             <ScrollCounter label="" targetNumber={18} duration={3500} />M
           </div>
           <div className="font-mono text-xs tracking-widest uppercase text-white/60 mt-1">
-            Task Completed
+            Tasks Completed
           </div>
         </div>
         <div className="px-8 py-4">
