@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import HeroCheckPattern from './HeroCheckPattern.tsx';
 import ScrollCounter from './ScrollCounter.tsx';
 import ScrollHeadline from './ScrollHeadline.tsx';
 import SubscribeForm from './SubscribeForm.tsx';
@@ -270,6 +271,7 @@ function Nav() {
 function Hero() {
   return (
     <section className="text-white w-full hero-background" aria-labelledby="hero-title">
+      <HeroCheckPattern />
       <div className="max-w-6xl mx-auto px-6 pt-20 pb-24 flex flex-col gap-12">
         <div>
           <div
