@@ -23,14 +23,8 @@ export default function ScrollHeadline({ text }: { text: string }) {
 
     observer.observe(element);
 
-    // Fallback: ensure headlines never remain hidden if observer doesn't fire (e.g., WebKit full-page capture)
-    const fallbackTimer = window.setTimeout(() => {
-      setIsIntersecting(true);
-    }, 1000);
-
     return () => {
       observer.disconnect();
-      window.clearTimeout(fallbackTimer);
     };
   }, []);
 

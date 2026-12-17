@@ -1,17 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 @import 'tailwindcss';
 
 @theme {
   --font-sans: 'Instrument Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-roboto: 'Roboto', sans-serif;
-}
-
-@theme {
   --color-ink: #1e2538;
   --color-dark: #130f40;
 }
 
+/* Global / Shared */
 html {
   scroll-behavior: smooth;
 }
@@ -50,6 +48,7 @@ body {
   scrollbar-width: none;
 }
 
+/* Hero */
 .hero-background {
   width: 100%;
   min-height: 100vh;
@@ -68,23 +67,32 @@ body {
 }
 
 .reveal-headline {
-  opacity: 1;
-  transform: none;
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform, opacity;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .reveal-headline {
-    opacity: 0;
-    transform: translateY(40px);
-    transition:
-      opacity 0.8s ease-out,
-      transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-    will-change: transform, opacity;
-  }
+.reveal-headline.active {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-  .reveal-headline.active {
-    opacity: 1;
-    transform: translateY(0);
+/* Plans */
+.plan-center-highlight:hover {
+  opacity: 0.85 !important;
+}
+
+/* Subscribe */
+.subscribe-container #subscribe-form input {
+  width: 330px;
+}
+
+@media (max-width: 800px) {
+  .subscribe-container #subscribe-form input {
+    width: 100%;
   }
 }
 
@@ -98,19 +106,5 @@ body {
     transform: none;
     transition: none;
     will-change: auto;
-  }
-}
-
-.plan-center-highlight:hover {
-  opacity: 0.85 !important;
-}
-
-.subscribe-container #subscribe-form input {
-  width: 330px;
-}
-
-@media (max-width: 800px) {
-  .subscribe-container #subscribe-form input {
-    width: 100%;
   }
 }
