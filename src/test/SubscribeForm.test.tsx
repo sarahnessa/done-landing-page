@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import emailjs from '@emailjs/browser';
-import SubscribeForm from '../SubscribeForm';
+import SubscribeForm from '../components/SubscribeForm';
 
 vi.mock('@emailjs/browser', () => ({
   default: {
