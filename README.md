@@ -17,6 +17,14 @@ The landing page for the **DONE Todo App**, built with React, TypeScript, and Vi
 
 ---
 
+## Preview
+
+<img width="360" height="203" alt="DONE-5" src="https://github.com/user-attachments/assets/2d5ef49d-1ced-402b-ad28-30e2f732a93e" />
+
+---
+
+
+
 ## Project Structure
 
 ```text
