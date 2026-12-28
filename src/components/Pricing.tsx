@@ -14,36 +14,36 @@ export default function Pricing() {
         <h2 className="text-5xl md:text-6xl font-700 tracking-tight leading-none mb-6">
           <ScrollHeadline text={'Pricing.'} />
         </h2>
-        <div className="flex items-center gap-3">
+      </div>
+      <div className="flex justify-end items-center gap-3 mb-7">
+        <span
+          className={`font-roboto text-xs font-700 tracking-widest uppercase leading-none shrink-0 ${!annual ? 'text-ink' : 'text-neutral-600'}`}
+        >
+          Monthly
+        </span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={annual}
+          aria-label="Annual billing"
+          onClick={() => setAnnual(!annual)}
+          className="w-12 h-6 border-2 relative transition-colors rounded-full"
+          style={{
+            borderColor: DARK,
+            backgroundColor: annual ? DARK : 'white',
+          }}
+        >
           <span
-            className={`font-roboto text-xs font-700 tracking-widest uppercase ${!annual ? 'text-ink' : 'text-neutral-600'}`}
-          >
-            Monthly
-          </span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={annual}
-            aria-label="Annual billing"
-            onClick={() => setAnnual(!annual)}
-            className="w-12 h-6 border-2 relative transition-colors rounded-full"
-            style={{
-              borderColor: DARK,
-              backgroundColor: annual ? DARK : 'white',
-            }}
-          >
-            <span
-              aria-hidden="true"
-              className="absolute top-0.5 w-4 h-4 bg-[#3B5BFF] border border-[#3B5BFF] rounded-full transition-all"
-              style={{ left: annual ? '1.4rem' : '0.1rem' }}
-            />
-          </button>
-          <span
-            className={`font-roboto text-xs font-700 tracking-widest uppercase ${annual ? 'text-ink' : 'text-neutral-600'}`}
-          >
-            Annual <span className="text-[#333]">−20%</span>
-          </span>
-        </div>
+            aria-hidden="true"
+            className="absolute top-0.5 w-4 h-4 bg-[#3B5BFF] border border-[#3B5BFF] rounded-full transition-all"
+            style={{ left: annual ? '1.4rem' : '0.1rem' }}
+          />
+        </button>
+        <span
+          className={`font-roboto text-xs font-700 tracking-widest uppercase leading-none shrink-0 ${annual ? 'text-ink' : 'text-neutral-600'}`}
+        >
+          Annual <span className="text-[#333]">−20%</span>
+        </span>
       </div>
       <div
         className="grid grid-cols-1 md:grid-cols-3 gap-0 border-l-2 border-t-2"
