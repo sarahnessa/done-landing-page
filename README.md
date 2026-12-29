@@ -1,8 +1,17 @@
 # DONE — Todo App Landing Page
 
-The landing page for the **DONE Todo App**, built with React, TypeScript, and Vite.
+The responsive landing page for the **DONE Todo App**, built with React, TypeScript, and Vite.
 
 🔗 **Live Demo:** [https://sarahnessa.github.io/done-landing-page/](https://sarahnessa.github.io/done-landing-page/)
+
+---
+
+## Features
+
+- **Interactive Todo Demo:** Embedded `TodoDemo` lets visitors toggle task completion, add new items, and track remaining tasks live with accessible focus management and `aria-live` updates.
+- **Newsletter Sign-Up & Confirmation:** `SubscribeForm` validates email submissions, shows loading/status feedback, and sends an HTML confirmation via EmailJS using `src/emails/done-newsletter-confirmation.html`.
+- **Editorial Landing Sections:** Lazy-loaded `Features`, `Testimonials`, `Pricing`, and `CTA` sections with route/anchor prefetching, a monthly/annual billing toggle (`-20%` annual), and scroll-triggered `ScrollCounter` and `ScrollHeadline` animations.
+- **Accessible & Resilient UI:** Includes a skip-to-content link, `Helmet` SEO metadata, `prefers-reduced-motion` checks, and decorative artwork.
 
 ---
 
