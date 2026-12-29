@@ -1,23 +1,20 @@
 import { useState } from 'react';
 import ScrollHeadline from './ScrollHeadline.tsx';
 
-const DARK = '#130f40';
+const DARK = '#2D234A';
 
 export default function Pricing() {
   const [annual, setAnnual] = useState(false);
   return (
-    <section id="pricing" className="max-w-6xl mx-auto px-6 py-24">
-      <div
-        className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 border-b-2 pb-8 gap-4"
-        style={{ borderColor: DARK }}
-      >
+    <section id="pricing" className="max-w-6xl mx-auto px-6 py-24 bg-[#FFFDF9]">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between border-b-2 border-neutral-600 mb-16 pb-8 gap-4">
         <h2 className="text-5xl md:text-6xl font-700 tracking-tight leading-none mb-6">
           <ScrollHeadline text={'Pricing.'} />
         </h2>
       </div>
       <div className="flex justify-end items-center gap-3 mb-7">
         <span
-          className={`font-roboto text-xs font-700 tracking-widest uppercase leading-none shrink-0 ${!annual ? 'text-ink' : 'text-neutral-600'}`}
+          className={`font-sans text-xs font-700 tracking-widest uppercase leading-none shrink-0 ${!annual ? 'text-ink' : 'text-neutral-600'}`}
         >
           Monthly
         </span>
@@ -30,17 +27,17 @@ export default function Pricing() {
           className="w-12 h-6 border-2 relative transition-colors rounded-full"
           style={{
             borderColor: DARK,
-            backgroundColor: annual ? DARK : 'white',
+            backgroundColor: annual ? DARK : '#FFFDF9',
           }}
         >
           <span
             aria-hidden="true"
-            className="absolute top-0.5 w-4 h-4 bg-[#3B5BFF] border border-[#3B5BFF] rounded-full transition-all"
+            className="absolute top-0.5 w-4 h-4 bg-[#364FC7] border border-[#364FC7] rounded-full transition-all"
             style={{ left: annual ? '1.4rem' : '0.1rem' }}
           />
         </button>
         <span
-          className={`font-roboto text-xs font-700 tracking-widest uppercase leading-none shrink-0 ${annual ? 'text-ink' : 'text-neutral-600'}`}
+          className={`font-sans text-xs font-700 tracking-widest uppercase leading-none shrink-0 ${annual ? 'text-ink' : 'text-neutral-600'}`}
         >
           Annual <span className="text-[#333]">−20%</span>
         </span>
@@ -95,19 +92,19 @@ export default function Pricing() {
             className="border-r-2 border-b-2 p-8 flex flex-col"
             style={{
               borderColor: DARK,
-              backgroundColor: plan.highlight ? DARK : 'white',
-              color: plan.highlight ? 'white' : undefined,
+              backgroundColor: plan.highlight ? DARK : '#FFF6F3',
+              color: plan.highlight ? '#FFF6F3' : undefined,
             }}
           >
             <div
-              className={`font-roboto text-xs font-700 tracking-widest uppercase mb-6 ${plan.highlight ? 'text-[#6B85FF]' : 'text-neutral-600'}`}
+              className={`font-sans text-xs font-700 tracking-widest uppercase mb-6 ${plan.highlight ? 'text-[#6B85FF]' : 'text-neutral-600'}`}
             >
               {plan.name}
             </div>
             <div className="mb-6">
               <span className="text-5xl font-700 tracking-tight">{plan.price}</span>
               <span
-                className={`font-mono text-xs ml-2 ${plan.highlight ? 'text-white/95' : 'text-neutral-600'}`}
+                className={`font-mono text-xs ml-2 ${plan.highlight ? 'text-[#FFF6F3]/95' : 'text-neutral-600'}`}
               >
                 {plan.period}
               </span>
@@ -115,12 +112,12 @@ export default function Pricing() {
             <ul className="space-y-3 mb-10 flex-1">
               {plan.features.map((f) => (
                 <li key={f} className="flex items-center gap-3 text-sm font-500">
-                  <div className="w-4 h-4 shrink-0 border-2 border-[#3B5BFF] bg-[#3B5BFF] rounded flex items-center justify-center">
+                  <div className="w-4 h-4 shrink-0 border-2 border-[#364FC7] bg-[#364FC7] rounded flex items-center justify-center">
                     <svg
                       viewBox="0 0 10 10"
                       className="w-2.5 h-2.5"
                       fill="none"
-                      stroke="white"
+                      stroke="#FFF6F3"
                       strokeWidth="2.5"
                     >
                       <polyline points="1.5,5 4,7.5 8.5,2" />
@@ -131,13 +128,13 @@ export default function Pricing() {
               ))}
             </ul>
             <button
-              className={`${plan.id === '2' ? 'plan-center-highlight' : 'plan-side-highlight'} border-2 font-roboto text-xs font-700 tracking-widest uppercase px-6 py-3 rounded-lg transition-colors hover:!bg-[#3B5BFF] hover:!border-[#3B5BFF] hover:!text-white`}
+              className={`${plan.id === '2' ? 'plan-center-highlight' : 'plan-side-highlight'} border-2 font-outfit text-xs font-700 tracking-widest uppercase px-6 py-3 rounded-lg transition-colors hover:!bg-[#364FC7] hover:!border-[#364FC7] hover:!text-[#FAF9F6]`}
               style={
                 plan.highlight
                   ? {
-                      borderColor: '#3B5BFF',
-                      backgroundColor: '#3B5BFF',
-                      color: 'white',
+                      borderColor: '#364FC7',
+                      backgroundColor: '#364FC7',
+                      color: '#FFF6F3',
                     }
                   : {
                       borderColor: DARK,

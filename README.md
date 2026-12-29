@@ -23,8 +23,6 @@ The landing page for the **DONE Todo App**, built with React, TypeScript, and Vi
 
 ---
 
-
-
 ## Project Structure
 
 ```text

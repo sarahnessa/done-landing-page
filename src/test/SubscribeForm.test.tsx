@@ -6,14 +6,13 @@ import SubscribeForm from '../components/SubscribeForm';
 
 vi.mock('@emailjs/browser', () => ({
   default: {
-    sendForm: vi.fn(),
+    send: vi.fn(),
   },
 }));
 
 describe('SubscribeForm', () => {
   beforeEach(() => {
     vi.stubEnv('VITE_EMAILJS_SERVICE_ID', 'service_test');
-    vi.stubEnv('VITE_EMAILJS_TEMPLATE_ID', 'template_test');
     vi.stubEnv('VITE_EMAILJS_PUBLIC_KEY', 'public_test');
   });
 
@@ -23,7 +22,7 @@ describe('SubscribeForm', () => {
   });
 
   it('submits email successfully and resets the input', async () => {
-    vi.mocked(emailjs.sendForm).mockResolvedValueOnce({
+    vi.mocked(emailjs.send).mockResolvedValueOnce({
       status: 200,
       text: 'OK',
     });
@@ -40,14 +39,19 @@ describe('SubscribeForm', () => {
     expect(submitBtn).toHaveTextContent(/subscribing/i);
 
     await waitFor(() => {
-      expect(screen.getByRole('status')).toHaveTextContent('Thank you for subscribing!');
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'Thanks for subscribing! Your confirmation is on its way.',
+      );
     });
 
     expect(input.value).toBe('');
-    expect(emailjs.sendForm).toHaveBeenCalledWith(
+    expect(emailjs.send).toHaveBeenCalledWith(
       'service_test',
-      'template_test',
-      expect.any(HTMLFormElement),
+      'template_gw1aoon',
+      expect.objectContaining({
+        user_email: 'alex@example.com',
+        message_html: expect.stringContaining('Hi there,'),
+      }),
       { publicKey: 'public_test' },
     );
   });
@@ -64,12 +68,11 @@ describe('SubscribeForm', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(
       'Subscription is unavailable right now. Please try again later.',
     );
-    expect(emailjs.sendForm).not.toHaveBeenCalled();
+    expect(emailjs.send).not.toHaveBeenCalled();
   });
 
-  it('displays an error alert when emailjs.sendForm rejects', async () => {
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    vi.mocked(emailjs.sendForm).mockRejectedValueOnce(new Error('Network error'));
+  it('displays an error alert when emailjs.send rejects', async () => {
+    vi.mocked(emailjs.send).mockRejectedValueOnce(new Error('Network error'));
 
     render(<SubscribeForm />);
 
@@ -82,8 +85,6 @@ describe('SubscribeForm', () => {
         'Something went wrong. Please try again.',
       );
     });
-
-    consoleSpy.mockRestore();
   });
 
   it('has no accessibility violations', async () => {

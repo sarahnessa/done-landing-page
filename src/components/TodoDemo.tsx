@@ -57,19 +57,16 @@ export default function TodoDemo(): import('react').JSX.Element {
 
   return (
     <>
-      <div className="border-2 rounded-xl overflow-hidden bg-white" style={{ borderColor: DARK }}>
-        <div
-          className="flex items-center justify-between border-b-2 px-5 py-3"
-          style={{ borderColor: DARK }}
-        >
+      <div className="border-2 rounded-xl overflow-hidden bg-[#FFF6F3] border-[#2B4C7E]">
+        <div className="flex items-center justify-between border-b-2 px-5 py-3 border-[#2B4C7E]">
           <span
-            className="font-roboto text-xs font-700 tracking-widest uppercase"
+            className="font-sans text-xs font-700 tracking-widest uppercase"
             style={{ color: DARK }}
           >
             Today — Aug 2
           </span>
           <span
-            className="font-roboto text-xs text-neutral-600"
+            className="font-sans text-xs text-neutral-600"
             aria-live="polite"
             aria-atomic="true"
           >
@@ -85,67 +82,71 @@ export default function TodoDemo(): import('react').JSX.Element {
             <button
               key={task.id}
               type="button"
-              className="w-full text-left flex items-start gap-4 px-5 py-4 cursor-pointer group hover:!bg-[#3B5BFF] hover:!text-white transition-colors duration-100"
+              className="w-full text-left font-sans flex items-start gap-4 px-5 py-4 cursor-pointer group hover:!bg-[#364FC7] hover:!text-[##FFF6F3] transition-colors duration-100"
               aria-pressed={task.done}
               aria-label={`${task.done ? 'Mark incomplete' : 'Mark complete'}: ${task.text}`}
               onClick={() => toggle(task.id)}
             >
               <div
-                className="mt-0.5 w-4 h-4 shrink-0 border-2 flex items-center justify-center transition-colors"
-                style={{
-                  borderColor: DARK,
-                  backgroundColor: task.done ? DARK : 'white',
-                }}
+                className={`mt-0.5 w-4 h-4 shrink-0 border-2 flex items-center justify-center transition-colors ${
+                  task.done ? 'border-neutral-400 bg-neutral-400' : 'border-[#130f40] bg-[#FFF6F3]'
+                }`}
               >
                 {task.done && (
                   <svg
                     viewBox="0 0 10 10"
                     className="w-2.5 h-2.5"
                     fill="none"
-                    stroke="white"
+                    stroke="#FFF6F3"
                     strokeWidth="2"
                   >
                     <polyline points="1.5,5 4,7.5 8.5,2" />
                   </svg>
                 )}
               </div>
+
               <span
-                className={`flex-1 text-sm font-500 leading-snug transition-colors ${
-                  task.done ? 'line-through text-neutral-600' : 'text-ink'
+                className={`flex-1 text-sm font-500 leading-snug transition-colors group-hover:!text-[#FFF6F3] ${
+                  task.done ? 'line-through text-neutral-400' : 'text-ink'
                 }`}
               >
                 {task.text}
               </span>
+
               <span
-                className="font-roboto text-[10px] font-700 tracking-widest border px-1.5 py-0.5 shrink-0 group-hover:!text-white"
-                style={{ borderColor: DARK, color: DARK }}
+                className={`font-sans text-[10px] font-700 tracking-widest border px-1.5 py-0.5 shrink-0 transition-colors group-hover:!text-[#FFF6F3] group-hover:!border-[#FFF6F3] ${
+                  task.done
+                    ? 'text-neutral-400 border-neutral-400'
+                    : 'text-[#130f40] border-[#130f40]'
+                }`}
               >
                 {task.tag}
               </span>
             </button>
           ))}
-        </div>
-        <div className="border-t-2 flex" style={{ borderColor: DARK }}>
-          <label className="sr-only" htmlFor="todo-add-input">
-            New task
-          </label>
-          <input
-            ref={addTaskInputRef}
-            id="todo-add-input"
-            name="todo-add-input"
-            className="flex-1 px-5 py-3 text-ink text-sm font-500 outline-none placeholder-neutral-600 bg-white"
-            placeholder="Add a task and press Enter…"
-            value={input}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && add()}
-          />
-          <button
-            onClick={add}
-            className="border-l-2 px-5 py-3 font-roboto text-xs font-700 tracking-widest uppercase hover:bg-[#3B5BFF] hover:!text-white transition-colors rounded-none"
-            style={{ borderColor: DARK, color: DARK }}
-          >
-            Add
-          </button>
+
+          <div className="border-t-2 flex border-[#2B4C7E]">
+            <label className="sr-only" htmlFor="todo-add-input">
+              New task
+            </label>
+            <input
+              ref={addTaskInputRef}
+              id="todo-add-input"
+              name="todo-add-input"
+              className="flex-1 px-5 py-3 text-ink text-sm font-sans placeholder:font-sans font-500 !outline-none focus:!outline-none focus-visible:!outline-none focus:!ring-0 focus-visible:!ring-0 focus:!shadow-none placeholder-neutral-600 bg-[#FFF6F3]"
+              placeholder="Add a task and press Enter…"
+              value={input}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setInput(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && add()}
+            />
+            <button
+              onClick={add}
+              className="border-l-2 px-5 py-3 font-outfit text-xs font-700 tracking-widest uppercase hover:bg-[#364FC7] border-[#2B4C7E] hover:!text-[#FFF6F3] !outline-none focus:!outline-none focus-visible:!outline-none focus:!ring-0 focus-visible:!ring-0 focus:!shadow-none transition-colors rounded-none"
+              style={{ color: DARK }}
+            >
+              Add
+            </button>
+          </div>
         </div>
       </div>
     </>

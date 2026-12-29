@@ -1,4 +1,4 @@
-const DARK = '#130f40';
+const DARK = '#2D234A';
 
 const TESTIMONIALS = [
   {
@@ -23,9 +23,9 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="border-y-2 bg-[#3B5BFF]" style={{ borderColor: DARK }}>
+    <section id="testimonials" className="border-y-2 bg-[#364FC7]" style={{ borderColor: DARK }}>
       <div className="max-w-6xl mx-auto px-6 py-20">
-        <div className="font-mono text-xs font-700 tracking-widest uppercase mb-12 text-white">
+        <div className="font-mono text-xs font-700 tracking-widest uppercase mb-12 text-[#FFFDF9]">
           /// What people say
         </div>
         <div
@@ -35,13 +35,13 @@ export default function Testimonials() {
           {TESTIMONIALS.map((t, i) => (
             <div
               key={i}
-              className="border-r-2 border-b-2 p-8 bg-white hover:bg-[#3B5BFF] hover:text-white transition-colors group"
+              className="border-r-2 border-b-2 p-8 bg-[#FFFDF9] hover:bg-[#364FC7] hover:text-[#FFFDF9] transition-colors group"
               style={{ borderColor: DARK }}
             >
               <p className="font-400 text-base leading-relaxed mb-8">&ldquo;{t.quote}&rdquo;</p>
-              <div className="border-t-2 pt-4" style={{ borderColor: DARK }}>
+              <div className="border-t-2 pt-4 border-neutral-600 group-hover:border-[#FFFDF9]">
                 <div className="font-700 text-sm">{t.name}</div>
-                <div className="font-mono text-[11px] text-neutral-600 group-hover:text-white/95 tracking-wide mt-0.5">
+                <div className="font-mono text-[11px] text-neutral-600 group-hover:text-[#FFFDF9]/95 tracking-wide mt-0.5">
                   {t.role}
                 </div>
               </div>

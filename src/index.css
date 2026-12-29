@@ -3,9 +3,10 @@
 @theme {
   --font-sans: 'Instrument Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --font-roboto: 'Roboto', sans-serif;
+  --font-headline: 'Syne', sans-serif;
+  --font-outfit: 'Outfit', sans-serif;
   --color-ink: #1e2538;
-  --color-dark: #130f40;
+  --color-dark: #2d234a;
 }
 
 /* Global / Shared */
@@ -14,8 +15,17 @@ html {
 }
 
 :focus-visible {
-  outline: 3px solid #3b5bff;
+  outline: 3px solid #364fc7;
   outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-headline);
+  letter-spacing: 1px;
 }
 
 button,
@@ -27,7 +37,7 @@ input {
 body {
   font-family: var(--font-sans);
   background: #ffffff;
-  color: #130f40;
+  color: #2d234a;
   margin: 0;
   overflow-x: clip;
 }
@@ -132,6 +142,77 @@ body {
   opacity: 0.85 !important;
 }
 
+/* CTA */
+.cta-orb {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+  filter: blur(100px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cta-orb-twilight {
+  top: -35%;
+  left: -12%;
+  width: min(48vw, 38rem);
+  aspect-ratio: 1;
+  background: #252a59;
+  opacity: 0.5;
+  animation: cta-float-slow 26s ease-in-out infinite alternate;
+}
+
+.cta-orb-teal {
+  top: -28%;
+  right: 8%;
+  width: min(38vw, 30rem);
+  aspect-ratio: 1;
+  background: #2dd4bf;
+  opacity: 0.28;
+  animation: cta-float-reverse 22s ease-in-out infinite alternate;
+}
+
+.cta-orb-cyan {
+  bottom: -58%;
+  left: 28%;
+  width: min(46vw, 36rem);
+  aspect-ratio: 1;
+  background: #38bdf8;
+  opacity: 0.25;
+  animation: cta-float-slow 18s ease-in-out infinite alternate;
+}
+
+.cta-orb-sunrise {
+  right: -12%;
+  bottom: -58%;
+  width: min(48vw, 38rem);
+  aspect-ratio: 1;
+  background: #ff9a76;
+  opacity: 0.3;
+  mix-blend-mode: screen;
+  animation: cta-float-reverse 26s ease-in-out infinite alternate;
+}
+
+@keyframes cta-float-slow {
+  from {
+    transform: translate3d(-2%, 1%, 0) scale(0.95);
+  }
+
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1.1);
+  }
+}
+
+@keyframes cta-float-reverse {
+  from {
+    transform: translate3d(3%, -2%, 0) scale(1.08);
+  }
+
+  to {
+    transform: translate3d(-4%, 3%, 0) scale(0.96);
+  }
+}
+
 /* Subscribe */
 .subscribe-container #subscribe-form input {
   width: 330px;
@@ -161,5 +242,10 @@ body {
 
   .hero-rays-overlay {
     animation: none;
+  }
+
+  .cta-orb {
+    animation: none;
+    will-change: auto;
   }
 }
