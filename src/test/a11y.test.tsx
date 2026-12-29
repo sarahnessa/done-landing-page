@@ -34,12 +34,22 @@ class TestIntersectionObserver {
   }
 }
 
-function renderApp() {
-  return render(
+async function renderApp() {
+  const view = render(
     <HelmetProvider>
       <App />
     </HelmetProvider>,
   );
+
+  await Promise.all([
+    screen.findByText('3 remaining'),
+    screen.findByRole('switch', { name: 'Annual billing' }),
+    screen.findByText('Ruthless Prioritization'),
+    screen.findByText(/what people say/i),
+    screen.findByRole('contentinfo'),
+  ]);
+
+  return view;
 }
 
 describe('accessibility', () => {
@@ -61,7 +71,7 @@ describe('accessibility', () => {
 
   it('activates scroll headlines when they enter the viewport', async () => {
     TestIntersectionObserver.instances = [];
-    renderApp();
+    await renderApp();
     const headline = screen.getByText('Pricing.');
     const observer = TestIntersectionObserver.instances.find(
       (instance) => instance.target === headline,
@@ -73,20 +83,20 @@ describe('accessibility', () => {
   });
 
   it('has no axe violations on the landing page', async () => {
-    const { container } = renderApp();
+    const { container } = await renderApp();
     expect(await axe(container)).toHaveNoViolations();
   });
 
   it('exposes labeled task controls and billing state to assistive technology', async () => {
-    renderApp();
+    await renderApp();
     const task = screen.getByRole('button', {
       name: /mark complete: buy groceries/i,
     });
     expect(task.getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(task);
-    expect(screen.queryByText(/buy groceries/i)).toBeNull();
+    expect(task).toHaveAttribute('aria-pressed', 'true');
     const nextTask = screen.getByRole('button', {
-      name: /mark complete: finish chapter 4/i,
+      name: /mark incomplete: review q3 performance report/i,
     });
     expect(document.activeElement).toBe(nextTask);
 
@@ -98,19 +108,23 @@ describe('accessibility', () => {
     expect(await axe(document.body)).toHaveNoViolations();
   });
 
-  it('resets completed demo tasks when the page is mounted again', () => {
-    const firstVisit = renderApp();
-    fireEvent.click(screen.getByRole('button', { name: /mark complete: buy groceries/i }));
-    expect(screen.queryByText(/buy groceries/i)).toBeNull();
+  it('resets completed demo tasks when the page is mounted again', async () => {
+    const firstVisit = await renderApp();
+    const task = screen.getByRole('button', { name: /mark complete: buy groceries/i });
+    fireEvent.click(task);
+    expect(task).toHaveAttribute('aria-pressed', 'true');
 
     firstVisit.unmount();
-    renderApp();
+    await renderApp();
 
-    expect(screen.getByRole('button', { name: /mark complete: buy groceries/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /mark complete: buy groceries/i })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
   });
 
-  it('provides accessible labels for task and subscription inputs', () => {
-    renderApp();
+  it('provides accessible labels for task and subscription inputs', async () => {
+    await renderApp();
     expect(screen.getByLabelText('New task')).toBeTruthy();
     expect(screen.getByLabelText('Email address')).toBeTruthy();
   });

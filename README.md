@@ -40,7 +40,7 @@ done-landing-page/
 ├── .husky/              # Git hooks for pre-commit checks
 ├── public/              # Static assets
 ├── src/                 # Application source code and Vitest unit tests
-├── tests/               # Playwright end-to-end tests
+├── e2e/                 # Playwright end-to-end tests
 ├── .env.example         # Example environment variables
 ├── .oxlintrc.json       # Oxlint configuration
 ├── browserstack.yml     # BrowserStack cross-browser testing config
