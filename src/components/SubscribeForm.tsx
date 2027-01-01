@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser';
 import confirmationEmailHtml from '../emails/done-newsletter-confirmation.html?raw';
 
 const TEMPLATE_ID = 'template_gw1aoon';
+const DEMO_NOTE = 'Demo & portfolio project only — no live newsletter or recurring emails.';
 
 const SubscribeForm = () => {
   const CORAL = '#ff7f50';
@@ -81,7 +82,7 @@ const SubscribeForm = () => {
           id="subscribe-email"
           type="email"
           name="user_email"
-          className="border-2 border-[#FFFDF9] bg-[#FFFDF9] font-outfit placeholder:font-outfit text-xs font-700 text-left tracking-widest uppercase px-4 py-2 h-13 rounded-lg hover:!text-[#FFFDF9] transition-colors"
+          className="border-2 border-[#FFFDF9] bg-[#FFFDF9] font-outfit placeholder:font-outfit text-xs font-700 text-left tracking-widest uppercase px-4 py-2 h-13 rounded-lg transition-colors"
           style={{ color: '#130f40' }}
           placeholder="Enter your email address"
           required
@@ -111,6 +112,10 @@ const SubscribeForm = () => {
         aria-atomic="true"
       >
         {message}
+      </p>
+
+      <p className="font-mono text-[12px] tracking-wide mt-2 text-[#FFFDF9]/80 max-w-[460px]">
+        {DEMO_NOTE}
       </p>
     </div>
   );
